@@ -6,6 +6,7 @@ import android.net.Uri;
 import android.os.Bundle;
 import android.view.View;
 import android.webkit.*;
+import android.widget.FrameLayout;
 import android.widget.Toast;
 import java.io.*;
 import java.nio.charset.StandardCharsets;
@@ -36,19 +37,29 @@ public final class StudyActivity extends Activity {
 
     @Override public void onCreate(Bundle state) {
         super.onCreate(state);
+        // WebView renders its page independently of View padding. Size the
+        // whole browser surface inside the safe area, including touch targets.
+        FrameLayout content = new FrameLayout(this);
+        content.setBackgroundColor(0xffffffff);
         app = new WebView(this);
-        setContentView(app);
+        content.addView(app, FrameLayout.LayoutParams.MATCH_PARENT,
+                FrameLayout.LayoutParams.MATCH_PARENT);
         getWindow().setStatusBarColor(0xffffffff);
         getWindow().setNavigationBarColor(0xffffffff);
-        app.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
-        if (android.os.Build.VERSION.SDK_INT >= 35) {
-            app.setOnApplyWindowInsetsListener((view, insets) -> {
+        content.setSystemUiVisibility(View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+                | View.SYSTEM_UI_FLAG_LIGHT_NAVIGATION_BAR);
+        if (android.os.Build.VERSION.SDK_INT >= 30) {
+            getWindow().setDecorFitsSystemWindows(false);
+            content.setOnApplyWindowInsetsListener((view, insets) -> {
                 android.graphics.Insets bars = insets.getInsets(android.view.WindowInsets.Type.systemBars()
-                    | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
-                view.setPadding(bars.left,bars.top,bars.right,bars.bottom);
+                        | android.view.WindowInsets.Type.displayCutout() | android.view.WindowInsets.Type.ime());
+                view.setPadding(bars.left, bars.top, bars.right, bars.bottom);
                 return android.view.WindowInsets.CONSUMED;
             });
         }
+        // Android 8–10 use the platform's default fitted content area.
+        setContentView(content);
+        content.requestApplyInsets();
         WebSettings settings = app.getSettings();
         settings.setJavaScriptEnabled(true);
         settings.setDomStorageEnabled(true);
