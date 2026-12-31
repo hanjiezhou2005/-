@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 660 180">
+<defs>
+<linearGradient id="fog"><stop stop-color="#e1f5ee"/><stop offset=".65" stop-color="#e1f5ee" stop-opacity="0"/></linearGradient>
+<g id="tree"><path d="M0 0l-5 12h3l-6 11h6v5h4v-5h6L3 12h2Z"/></g>
+<g id="grove"><use href="#tree"/><use href="#tree" transform="translate(12 6) scale(.8)"/><use href="#tree" transform="translate(23 -6) scale(1.3)"/></g>
+</defs>
+<circle cx="463" cy="70" r="43" fill="#ffda91"/>
+<path fill="#abdcd1" d="M0 130L175 82 227 97 311 46 387 87 433 72 505 91 585 40 660 74V180H0"/>
+<path fill="#74c2b4" d="M0 154L185 66 308 120 404 81 481 110 596 63 660 90V180H0"/>
+<path fill="#3da493" d="M0 147Q187 52 321 112T660 63V180H0"/>
+<path fill="#218776" d="M0 180Q180 76 353 132T660 94V180"/>
+<path fill="#fff6d6" d="M403 126Q525 133 393 149T342 180H414Q339 164 436 150T403 126"/>
+<g fill="#116859"><path d="M0 180Q142 89 324 180M451 180Q556 127 660 126V180"/><use href="#grove" x="562" y="114"/><use href="#grove" transform="translate(608 74) scale(2)"/><use href="#grove" x="237" y="124"/></g>
+<path stroke="#226b61" stroke-width="2" fill="none" d="M348 34q7 -1 11 5q2 -7 10 -8M382 23q5 0 7 4q2 -5 7 -5M393 47q5 0 7 4q2 -5 8 -6"/>
+<path fill="url(#fog)" d="M0 0H660V180H0Z"/></svg>
