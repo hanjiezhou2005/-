@@ -1,0 +1,21 @@
+<dialog id="setup">
+  <h2>安装 Recall 马原</h2>
+  <p>
+    <b>安卓</b>　下载 APK 后打开安装，题库已内置，无需联网。也可以使用 Chrome
+    的「安装应用」。
+  </p>
+  <a class="btn primary" href="./Recall-MaYuan.apk" download>下载安卓版 APK</a>
+  <button class="btn" id="prompt" hidden>安装 Web App</button>
+  <p>
+    <b>iPhone</b>　用 Safari
+    打开本页，点「分享」→「添加到主屏幕」。如有「作为网页 App
+    打开」，请开启。首次从新图标进入时请保持联网，直到学习设置显示「离线就绪」。
+  </p>
+  <p class="hint">
+    <output>正在准备离线题库…</output
+    >。应用与浏览器可能分别保存进度。安装或换机前，先在右上角设置中导出完整备份，再从新应用恢复。
+  </p>
+  <button class="btn" onclick="document.getElementById('setup').close()">
+    完成
+  </button>
+</dialog>
