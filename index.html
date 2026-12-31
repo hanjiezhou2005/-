@@ -1,0 +1,8 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>马原练习室 · 湘大刷题王</title>
+<link rel="stylesheet" href="style.css">
+<header><div class="wrap row"><b class="brand"><svg width="34" height="34" viewBox="0 0 34 34"><rect width="34" height="34" rx="10" fill="#087968"/><path fill="white" d="M6 9Q12 8 16 12V26Q12 22 6 23M28 9Q22 8 18 12V26Q22 22 28 23"/></svg>马原练习室</b><nav></nav><button id="backup">数据备份</button></div></header>
+<main class="wrap"><section class="hero"><small>湘大刷题王　 /　2026 秋</small><h1>马克思主义基本原理</h1>全 8 章　 ·　1,176 道题　 ·　逐题解析</section>
+<div class="filters row"><select id="chapter" aria-label="章节"></select><select id="kind" aria-label="题型"></select><select id="order" aria-label="顺序"><option>顺序练习</option><option>随机练习</option></select></div>
+<div class="layout"><article></article><aside></aside></div><footer id="status">进度自动保存在本机浏览器 · 建议定期导出备份</footer></main>
+<dialog><div class="row"><strong>数据备份</strong><button onclick="this.closest('dialog').close()">关闭</button></div><p>进度、收藏和答题记录仅保存在当前浏览器。清理缓存或更换设备前，请下载备份文件并保存到网盘。</p><button class="primary" id="download">导出备份</button> <button id="upload">导入恢复</button><input hidden type="file" accept=".json" id="file"></dialog>
+<script src="bank.js"></script><script src="app.js"></script></html>
