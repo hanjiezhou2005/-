@@ -1,5 +1,5 @@
-const prefix='mayuan-offline-', version=prefix+'5b367b3fcb1cf3be'
-const files=['./','index.html','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
+const prefix='mayuan-offline-', version=prefix+'b047d5077c64086e'
+const files=['./','index.html','share/','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)
  await cache.addAll(files.map(f=>new Request(f,{cache:'reload'})))

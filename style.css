@@ -114,3 +114,18 @@ header {
 .sheet .squares {
   max-height: 350px;
 }
+.topic-filter {
+  grid-column: 1 / -1;
+  min-width: 0;
+}
+.topic-filter .select {
+  width: 100%;
+}
+.pending-check {
+  padding: 8px 12px;
+  background: #fff5dc;
+  color: #855200;
+  border-radius: 10px;
+  font-size: 14px;
+  margin-top: 12px;
+}

@@ -48,7 +48,7 @@ function RI({ title: e, close: t, children: a, wide: l = !1 }) {
       );
     }, []),
     (0, s.jsx)("dialog", {
-      className: l ? "wide" : "",
+      className: e === "本题考点" ? "learning" : l ? "wide" : "",
       ref: n,
       "aria-label": e,
       onCancel: (i) => {
@@ -62,7 +62,7 @@ function RI({ title: e, close: t, children: a, wide: l = !1 }) {
           (0, s.jsxs)("div", {
             className: "dialogHead row between",
             children: [
-              (0, s.jsx)("h2", { children: e }),
+              (0, s.jsx)("h2", { children: e === "本题考点" ? [s.jsx(LearnGlyph, {size:20}, "book"),e] : e }),
               (0, s.jsx)("button", {
                 "aria-label": "关闭",
                 className: "icon",
@@ -997,6 +997,29 @@ function HI({ b: e, begin: t, now: a }) {
 }
 
 function SimpleFilters({ bank, f, set }) {
+  const core = bank.id === coreBank.id;
+  const scope = core
+    ? bank.questions.filter((q) => !f.chapter || q.chapterId === f.chapter)
+    : [];
+  function topicPicker(label, field, tags) {
+    return s.jsx("div", {
+      className: "topic-filter",
+      children: s.jsx(Zt, {
+        label,
+        items: [
+          ["", "全部" + label],
+          ...Array.from(new Set(tags.filter(Boolean)), (tag) => [tag, tag]),
+        ],
+        value: f[field] || "",
+        onChange: (value) =>
+          set({
+            ...f,
+            [field]: value,
+            ...(field === "topic" ? { subtopic: "" } : {}),
+          }),
+      }),
+    });
+  }
   return s.jsxs("div", {
     className: "simple-filters",
     children: [
@@ -1004,7 +1027,7 @@ function SimpleFilters({ bank, f, set }) {
         label: "章节",
         items: [["", "全部章节"], ...bank.chapters.map((c) => [c.id, c.title])],
         value: f.chapter || "",
-        onChange: (chapter) => set({ ...f, chapter }),
+        onChange: (chapter) => set({ ...f, chapter, topic: "", subtopic: "" }),
       }),
       s.jsx(Zt, {
         label: "题型",
@@ -1012,6 +1035,20 @@ function SimpleFilters({ bank, f, set }) {
         value: f.type || "",
         onChange: (type) => set({ ...f, type }),
       }),
+      core &&
+        topicPicker(
+          "大专题",
+          "topic",
+          scope.map((q) => q.tags[0]),
+        ),
+      core &&
+        topicPicker(
+          "子专题",
+          "subtopic",
+          scope
+            .filter((q) => !f.topic || q.tags[0] === f.topic)
+            .map((q) => q.tags[1]),
+        ),
     ],
   });
 }
@@ -1019,6 +1056,8 @@ function FI({ b: bank, s: session, begin }) {
   const [filter, set] = T.useState({
     chapter: session.f?.chapter || "",
     type: session.f?.type || "",
+    topic: session.f?.topic || "",
+    subtopic: session.f?.subtopic || "",
   });
   const matches = mu(bank, filter);
   return s.jsxs("div", {
@@ -1211,13 +1250,19 @@ function _I({ value: e }) {
     ? (0, s.jsx)("div", {
         className: "explain",
         children: e
-          .split(/\n+(?=【(?:选项辨析|答题技巧|速记)】)/)
+          .split(/\n+(?=【(?:选项辨析|答题技巧|速记|待核)】)/)
           .map((t, a) => {
-            let l = t.match(/^【(选项辨析|答题技巧|速记)】/);
+            let l = t.match(/^【(选项辨析|答题技巧|速记|待核)】/);
             return (0, s.jsxs)(
               "div",
               {
-                className: "why " + (l?.[1] === "答题技巧" ? "skilltip" : ""),
+                className:
+                  "why " +
+                  (l?.[1] === "答题技巧"
+                    ? "skilltip"
+                    : l?.[1] === "待核"
+                      ? "pending-check"
+                      : ""),
                 children: [
                   (0, s.jsx)("b", { children: l?.[1] || "解析" }),
                   (0, s.jsx)("p", {
@@ -1289,6 +1334,7 @@ function PI({
           (0, s.jsxs)("div", {
             className: "row tools",
             children: [
+              s.jsx(LearnButton,{point:studyFor(e,a),open:n}),
               (0, s.jsx)(xr, { on: () => l(a), active: e.fav.has(a.id) }),
               (0, s.jsx)("button", {
                 className: "icon",
@@ -1301,6 +1347,12 @@ function PI({
           }),
         ],
       }),
+      e.id === coreBank.id &&
+        a.tags.some((t) => t.includes("待核")) &&
+        s.jsx("div", {
+          className: "pending-check",
+          children: "参考答案待核 · 请以教材和老师讲解为准",
+        }),
       (0, s.jsx)("h2", { className: "stem", children: a.stem }),
       (0, s.jsx)("div", {
         className: "options",
@@ -1375,6 +1427,7 @@ function PI({
                 }),
               ],
             }),
+            !f.correct && s.jsx(LearnButton,{point:studyFor(e,a),open:n,inline:true}),
             (0, s.jsx)(_I, { value: a.explanation }),
             (0, s.jsxs)("div", {
               className: "row wrap between",
@@ -1508,7 +1561,8 @@ function gr({ owner: e, embedded: t = null, signIn: a = "" }) {
     }, [w, yu]),
     (0, T.useEffect)(() => {
       function b(v) {
-        if (document.getElementById("setup").open) return;
+        if (document.getElementById("setup").open || h === "learn") return;
+        if (v.key === "Enter" && v.target.closest?.(".learnBtn, .learnInline")) return;
         if (v.key === "Escape") {
           (N(""), h || rn(!1));
           return;
@@ -1700,9 +1754,16 @@ function gr({ owner: e, embedded: t = null, signIn: a = "" }) {
           children: [
             (0, s.jsxs)("span", {
               children: [
-                b.title,
+                b.id === qx.id ? "马克思主义基本原理 · 完整版" : b.title,
                 (0, s.jsxs)("small", {
-                  children: [b.questions.length, " 题"],
+                  children: [
+                    "已练 ",
+                    b.states.size,
+                    " / ",
+                    b.questions.length,
+                    " 题",
+                    b.id === coreBank.id ? " · 34 个专题" : "",
+                  ],
                 }),
               ],
             }),
@@ -1769,7 +1830,7 @@ function gr({ owner: e, embedded: t = null, signIn: a = "" }) {
             (0, s.jsxs)("div", {
               className: "row topactions",
               children: [
-                !mobileApp.standalone &&
+                !mobileApp.standalone && location.protocol !== "file:" &&
                   s.jsx("button", {
                     className: "phone-install",
                     onClick: mobileApp.show,
@@ -1810,6 +1871,8 @@ function gr({ owner: e, embedded: t = null, signIn: a = "" }) {
             children: [
               (0, s.jsxs)("button", {
                 className: "title",
+                title: "切换题库",
+                "aria-label": "切换题库，当前为" + k.title,
                 onClick: () => Be("bank"),
                 children: [
                   (0, s.jsx)("h1", { children: k.title }),
@@ -1984,7 +2047,7 @@ function gr({ owner: e, embedded: t = null, signIn: a = "" }) {
         (0, s.jsxs)(
           RI,
           {
-            title: Yx[h] || (h === "wrong" ? "错题本" : "我的收藏"),
+            title: h === "learn" ? "本题考点" : Yx[h] || (h === "wrong" ? "错题本" : "我的收藏"),
             close: Ma,
             wide: ["edit", "filter"].includes(h),
             children: [
@@ -2022,6 +2085,7 @@ function gr({ owner: e, embedded: t = null, signIn: a = "" }) {
                     status: p,
                   }),
                 }),
+              h === "learn" && s.jsx(LearnCard,{point:studyFor(k,ne),close:Ma,answered:!!va},ne.id),
               h === "sheet" && (0, s.jsx)(Rx, { s: w, jump: cn }),
               h === "filter" && (0, s.jsx)(FI, { b: k, s: w, begin: st }),
               h === "import" && (0, s.jsx)(UI, { banks: dl, save: Zx }),
