@@ -42,7 +42,7 @@ patch('</head>','''<meta name="theme-color" content="#ffffff">
 patch('<div id="app"></div>','<div id="app"></div>'+read('setup.html')+'<script>'+read('app.js')+'</script>')
 section('function Nx(e,t)','function vx(','''function Nx(){
  const [text,set]=(0,Oa.useState)("正在准备离线题库…")
- ;(0,Oa.useEffect)(()=>{mobileApp.ready.then(status=>set("Recall 1.3 · "+status))},[])
+ ;(0,Oa.useEffect)(()=>{mobileApp.ready.then(status=>set("Recall 1.4 · "+status))},[])
  return text
 }
 '''+read('migrate.js'))

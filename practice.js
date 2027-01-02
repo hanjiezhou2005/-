@@ -714,7 +714,7 @@ function EI({ b: e, begin: t, now: a, favorite: l, open: n }) {
           }),
           (0, s.jsx)("p", {
             className: "muted",
-            children: "答错或点「不会」自动收录，再次答对后移出。",
+            children: "同一道题连续答对 3 次后移出。答错或点「不会」会重新计数。",
           }),
           (0, s.jsx)(SimpleFilters, { bank: e, f: u, set: o }),
           (0, s.jsxs)("div", {
@@ -732,9 +732,8 @@ function EI({ b: e, begin: t, now: a, favorite: l, open: n }) {
                           (0, s.jsxs)("span", {
                             className: "meta",
                             children: [
-                              e.states.get(h.id)?.skipped
-                                ? "不会 · "
-                                : "答错 · ",
+                              mistakeProgress(e.states.get(h.id)),
+                              " · ",
                               fr(e, h),
                               " \xB7 ",
                               Da[h.type],
@@ -1438,7 +1437,7 @@ function PI({
                 }),
                 (0, s.jsx)("span", {
                   className: "muted",
-                  children: f.correct ? "" : "已加入错题本",
+                  children: mistakeProgress(e.states.get(a.id)),
                 }),
               ],
             }),

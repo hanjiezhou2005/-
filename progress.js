@@ -1,9 +1,16 @@
-// Use the last attempt for each question, irrespective of the old scheduling rules.
+const requiredCorrectAnswers = 3;
+
+// Replay each question independently, including answers restored from backups.
 function NI(previous, attempt) {
+  const streak = previous?.wrong && attempt.correct
+    ? previous.streak + 1
+    : 0;
+  const mastered = streak === requiredCorrectAnswers;
   return {
+    streak,
+    wrong: !attempt.correct || (!!previous?.wrong && !mastered),
     tries: (previous?.tries || 0) + 1,
     right: (previous?.right || 0) + Number(attempt.correct),
-    wrong: !attempt.correct,
     skipped: !attempt.selected.length,
     last: attempt.time,
   };
@@ -57,4 +64,10 @@ function restorePractice(bank, saved) {
   if (saved.mode !== "order") return saved;
   const fresh = Mi(bank, "order", saved.f, saved.queue);
   return { ...saved, answered: fresh.answered };
+}
+
+function mistakeProgress(state) {
+  if (state?.wrong) return "错题本 · 连对 " + state.streak + "/" + requiredCorrectAnswers;
+  if (state?.streak === requiredCorrectAnswers) return "已连对 3 次，移出错题本";
+  return "";
 }

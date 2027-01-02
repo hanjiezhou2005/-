@@ -1,4 +1,4 @@
-const prefix='mayuan-offline-', version=prefix+'b047d5077c64086e'
+const prefix='mayuan-offline-', version=prefix+'276415ad61249d7d'
 const files=['./','index.html','share/','manifest.webmanifest','icon-180.png','icon-192.png','icon-512.png']
 self.addEventListener('install',event=>event.waitUntil((async()=>{
  const cache=await caches.open(version)

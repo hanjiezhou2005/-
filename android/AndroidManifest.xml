@@ -1,4 +1,4 @@
-<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.recall.mayuan" android:versionCode="4" android:versionName="1.3">
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="cn.recall.mayuan" android:versionCode="5" android:versionName="1.4">
   <uses-sdk android:minSdkVersion="26" android:targetSdkVersion="35"/>
   <application android:theme="@android:style/Theme.Material.Light.NoActionBar" android:label="Recall 马原" android:icon="@drawable/icon" android:usesCleartextTraffic="false" android:allowBackup="false">
     <activity android:name=".StudyActivity" android:exported="true" android:configChanges="keyboardHidden|orientation|screenSize|smallestScreenSize" android:windowSoftInputMode="adjustResize">
